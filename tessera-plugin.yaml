@@ -2,7 +2,7 @@
 # every name, label and hint below is a key into translations/<language>.json, part "app".
 # Every field is explained in docs/MANIFEST.md of MaxGramser/tessera-plugins.
 id: button_row
-version: 0.1.6
+version: 0.2.0
 # 0.31: tessera::wish on a tile and ui::takes_taps (0.26: options in a group, more than 12 of them).
 api: "0.31"
 icon: gesture-tap-button
@@ -13,8 +13,8 @@ topics: [home]
 requires:
   esphome: 2026.6.2
 boards: any
-# The tile, and the names of the icons the screen has (about 370, and its own).
-flash_kb: 16
+# The tiles, and the names of the icons the screen has (about 370, and its own).
+flash_kb: 20
 
 tiles:
   - id: row
@@ -236,8 +236,77 @@ tiles:
       - { id: icon_4_d, kind: choice, group: button_4, label: icons_d, hint: icons_hint, default: none, choices: *icons_d }
       - { id: icon_4_own, kind: text, group: button_4, label: icon_own, hint: icon_own_hint, default: "" }
 
+  # Two keys in the room of one ordinary button, each with an entity of its own.
+  - id: pair
+    name: pair_name
+    icon: gesture-tap-button
+    sizes: { min: 1x1, max: 1x1 }
+    memory: 900
+    example: pair_example
+    options:
+      - { id: show_labels, kind: toggle, label: show_names, hint: show_names_hint, default: true }
+      - { id: entity_1, kind: entity, label: entity_1, hint: entity_hint, domains: [light, switch, fan, input_boolean, scene, script, button, input_button] }
+      - { id: entity_2, kind: entity, label: entity_2, hint: entity_hint, domains: [light, switch, fan, input_boolean, scene, script, button, input_button] }
+      - { id: name_1, kind: text, group: button_1, label: button_name, hint: button_name_hint, default: "" }
+      - { id: icon_1_a, kind: choice, group: button_1, label: icons_a, hint: icons_hint, default: none, choices: *icons_a }
+      - { id: icon_1_b, kind: choice, group: button_1, label: icons_b, hint: icons_hint, default: none, choices: *icons_b }
+      - { id: icon_1_c, kind: choice, group: button_1, label: icons_c, hint: icons_hint, default: none, choices: *icons_c }
+      - { id: icon_1_d, kind: choice, group: button_1, label: icons_d, hint: icons_hint, default: none, choices: *icons_d }
+      - { id: icon_1_own, kind: text, group: button_1, label: icon_own, hint: icon_own_hint, default: "" }
+      - { id: name_2, kind: text, group: button_2, label: button_name, hint: button_name_hint, default: "" }
+      - { id: icon_2_a, kind: choice, group: button_2, label: icons_a, hint: icons_hint, default: none, choices: *icons_a }
+      - { id: icon_2_b, kind: choice, group: button_2, label: icons_b, hint: icons_hint, default: none, choices: *icons_b }
+      - { id: icon_2_c, kind: choice, group: button_2, label: icons_c, hint: icons_hint, default: none, choices: *icons_c }
+      - { id: icon_2_d, kind: choice, group: button_2, label: icons_d, hint: icons_hint, default: none, choices: *icons_d }
+      - { id: icon_2_own, kind: text, group: button_2, label: icon_own, hint: icon_own_hint, default: "" }
+
+  # Up to four keys with an entity each. These are 24 options, the most a tile may have: no room for a switch or names.
+  - id: own
+    name: own_name
+    icon: gesture-tap-button
+    sizes: { min: 2x1, max: 2x1 }
+    memory: 1500
+    example: own_example
+    options:
+      - { id: entity_1, kind: entity, label: entity_1, hint: entity_hint, domains: [light, switch, fan, input_boolean, scene, script, button, input_button] }
+      - { id: entity_2, kind: entity, label: entity_2, hint: entity_hint, domains: [light, switch, fan, input_boolean, scene, script, button, input_button] }
+      - { id: entity_3, kind: entity, label: entity_3, hint: entity_hint, domains: [light, switch, fan, input_boolean, scene, script, button, input_button] }
+      - { id: entity_4, kind: entity, label: entity_4, hint: entity_hint, domains: [light, switch, fan, input_boolean, scene, script, button, input_button] }
+      - { id: icon_1_a, kind: choice, group: button_1, label: icons_a, hint: icons_hint, default: none, choices: *icons_a }
+      - { id: icon_1_b, kind: choice, group: button_1, label: icons_b, hint: icons_hint, default: none, choices: *icons_b }
+      - { id: icon_1_c, kind: choice, group: button_1, label: icons_c, hint: icons_hint, default: none, choices: *icons_c }
+      - { id: icon_1_d, kind: choice, group: button_1, label: icons_d, hint: icons_hint, default: none, choices: *icons_d }
+      - { id: icon_1_own, kind: text, group: button_1, label: icon_own, hint: icon_own_hint, default: "" }
+      - { id: icon_2_a, kind: choice, group: button_2, label: icons_a, hint: icons_hint, default: none, choices: *icons_a }
+      - { id: icon_2_b, kind: choice, group: button_2, label: icons_b, hint: icons_hint, default: none, choices: *icons_b }
+      - { id: icon_2_c, kind: choice, group: button_2, label: icons_c, hint: icons_hint, default: none, choices: *icons_c }
+      - { id: icon_2_d, kind: choice, group: button_2, label: icons_d, hint: icons_hint, default: none, choices: *icons_d }
+      - { id: icon_2_own, kind: text, group: button_2, label: icon_own, hint: icon_own_hint, default: "" }
+      - { id: icon_3_a, kind: choice, group: button_3, label: icons_a, hint: icons_hint, default: none, choices: *icons_a }
+      - { id: icon_3_b, kind: choice, group: button_3, label: icons_b, hint: icons_hint, default: none, choices: *icons_b }
+      - { id: icon_3_c, kind: choice, group: button_3, label: icons_c, hint: icons_hint, default: none, choices: *icons_c }
+      - { id: icon_3_d, kind: choice, group: button_3, label: icons_d, hint: icons_hint, default: none, choices: *icons_d }
+      - { id: icon_3_own, kind: text, group: button_3, label: icon_own, hint: icon_own_hint, default: "" }
+      - { id: icon_4_a, kind: choice, group: button_4, label: icons_a, hint: icons_hint, default: none, choices: *icons_a }
+      - { id: icon_4_b, kind: choice, group: button_4, label: icons_b, hint: icons_hint, default: none, choices: *icons_b }
+      - { id: icon_4_c, kind: choice, group: button_4, label: icons_c, hint: icons_hint, default: none, choices: *icons_c }
+      - { id: icon_4_d, kind: choice, group: button_4, label: icons_d, hint: icons_hint, default: none, choices: *icons_d }
+      - { id: icon_4_own, kind: text, group: button_4, label: icon_own, hint: icon_own_hint, default: "" }
+
 permissions:
-  read_entities: [input_select, select]
+  read_entities: [input_select, select, light, switch, fan, input_boolean, scene, script, button, input_button]
   home_assistant_actions:
     - input_select.select_option
     - select.select_option
+    - light.turn_on
+    - light.turn_off
+    - switch.turn_on
+    - switch.turn_off
+    - fan.turn_on
+    - fan.turn_off
+    - input_boolean.turn_on
+    - input_boolean.turn_off
+    - scene.turn_on
+    - script.turn_on
+    - button.press
+    - input_button.press

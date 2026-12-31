@@ -17,8 +17,26 @@ tiles:
     name: Words
     entity: select.living_room
     options: { icon_1_own: no-such-icon }
+  - tile: pair
+    name: Desk
+    options: { entity_1: light.desk, entity_2: fan.office, icon_1_a: desk-lamp, icon_2_a: fan }
+  - tile: pair
+    name: Own names
+    options: { entity_1: scene.film, entity_2: script.good_night, name_1: Film, name_2: Night, icon_1_b: television }
+  - tile: own
+    name: Four
+    options: { entity_1: light.desk, entity_2: fan.office, entity_3: scene.film, entity_4: script.good_night, icon_1_a: desk-lamp, icon_2_a: fan, icon_3_b: television, icon_4_a: bed }
+  - tile: own
+    name: Three
+    options: { entity_1: switch.coffee, entity_2: light.desk, entity_4: input_boolean.guests, icon_1_c: coffee-maker, icon_2_a: desk-lamp, icon_4_d: account-group }
 
 states:
+  light.desk: { state: "on", attributes: { friendly_name: Desk lamp } }
+  fan.office: { state: "off", attributes: { friendly_name: Fan } }
+  scene.film: { state: "2026-12-30T20:15:00+00:00", attributes: { friendly_name: Film night } }
+  script.good_night: { state: "off", attributes: { friendly_name: Good night } }
+  switch.coffee: { state: "off", attributes: { friendly_name: Coffee machine } }
+  input_boolean.guests: { state: "on", attributes: { friendly_name: Guests are staying } }
   input_select.heating:
     state: Comfort
     attributes: { friendly_name: Heating, options: ["Off", Eco, Comfort, Boost] }

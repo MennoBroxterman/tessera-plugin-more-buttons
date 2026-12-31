@@ -6,37 +6,48 @@ See every choice at a glance and switch with one tap. This plugin turns a Home A
 
 ![Three button rows on a 4-inch screen, dark](images/dark.png)
 
-- **The buttons come from the entity**: one for each of its options, up to four. The current option is lit; tap another
-  to choose it.
-- **An icon for each button**: one of the 155 icons of Tessera's own picker, or a custom icon you added to the screen.
-- **With or without words**: turn off the option names to show only the icons.
-- **Always up to date**: when the option changes elsewhere (an automation, the Home Assistant app), the screen follows.
+The plugin has three tiles:
 
-It fits anything with a few options: a heating mode, a scene, a fan speed, the source of a TV.
+| Tile | Room on the page | What a button does |
+|---|---|---|
+| **3 or 4 buttons tile** | Two columns, one row | One dropdown for the whole tile: a button for each option, the current one lit. |
+| **2 buttons tile** | One ordinary button | An entity for each button. |
+| **3 or 4 buttons tile, own entities** | Two columns, one row | An entity for each button. |
+
+- **An icon for each button**: one of the 155 icons of Tessera's own picker, or a custom icon you added to the screen.
+- **Always up to date**: when something changes elsewhere (an automation, the Home Assistant app), the screen follows.
+
+A button with an entity of its own turns a light, switch, fan or on/off helper (`input_boolean`) on and off, and is lit
+while it is on. It also starts a scene or a script and presses a `button` or `input_button`.
+
+![The tiles with an entity for each button, on a 4-inch screen](images/entities.png)
 
 ## What you need
 
 - A screen with a Tessera release that has plugin API 0.31 or later. The app says so when yours is older.
-- An `input_select` or `select` entity with three or four options. To make one, go in Home Assistant to **Settings,
+- For the tile of one dropdown: an `input_select` or `select` entity with three or four options. To make one, go in Home Assistant to **Settings,
   Devices & services, Helpers** and create a **Dropdown**.
 
 ## Set up
 
 1. In the Tessera app, open **Plugins**, choose **Add with a link** and paste the link of this repository. Add the
    plugin to your screen.
-2. In Layout, place the **3 or 4 buttons tile** from the plugin library. It takes two columns and one row.
-3. In the inspector, choose your `input_select` or `select` as the tile's entity.
-4. Open **Button 1** to **Button 4** and choose an icon from one of the lists. The buttons are in the order of the
-   entity's options.
+2. In Layout, place one of the three tiles from the plugin library.
+3. In the inspector, choose what the buttons do: your `input_select` or `select` as the tile's entity, or, on the other
+   two tiles, an entity for each button.
+4. Open **Button 1**, **Button 2** and so on, and choose an icon from one of the lists. On the tile of one dropdown the
+   buttons are in the order of its options.
 5. Build and install the screen.
 
 ## Options
 
 | Option | What it does |
 |---|---|
-| Show the option names | On by default. Off shows only the icons; a button without an icon keeps its name. |
-| Button 1 to 4: the four lists | Tessera's icons by subject. Choose from one list; with more than one chosen, the first counts. |
-| Button 1 to 4: Custom icon (name) | The name of an icon you added to the screen yourself. It goes before the lists. |
+| Show the option names, Show the names | On by default. Off shows only the icons; a button without an icon keeps its name. Not on the tile of 3 or 4 entities, which has no room for more options. |
+| Entity of button 1 to 4 | The two tiles with entities. A button without one is left out and the others share its room. |
+| Name | The 2 buttons tile. Empty takes the name from Home Assistant. |
+| The four lists of a button | Tessera's icons by subject. Choose from one list; with more than one chosen, the first counts. |
+| Custom icon (name) | The name of an icon you added to the screen yourself. It goes before the lists. |
 
 ## Custom icons
 
@@ -54,8 +65,9 @@ If the screen does not have an icon of that name, the button shows the icon from
 - In the Tessera app's page editor the buttons show only when the plugin was added from the Plugins page's community list.
   Added with a link, the editor shows a placeholder; the screen itself is the same.
 - The page editor cannot draw custom icons: such a button shows its words there, and its icon on the screen.
-- An entity with more than four options shows the first four.
-- The tile needs a page of at least two columns, so it does not fit a 4.3-inch screen standing up with one column.
+- A dropdown with more than four options shows the first four.
+- The tiles of 3 or 4 buttons need a page of at least two columns, so they do not fit a 4.3-inch screen standing up with
+  one column. The 2 buttons tile does.
 - An option of 46 characters or more shows, but cannot be chosen from the screen.
 
 ## Screens it was tried on
