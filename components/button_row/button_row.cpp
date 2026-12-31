@@ -4,6 +4,9 @@
 #include <cstdio>
 #include <cstring>
 #include <string>
+#ifdef __EMSCRIPTEN__
+#include "tile_icon_names.h"  // the editor of the Tessera app: Tessera's own icons, which its fonts have
+#endif
 
 namespace esphome::button_row {
 
@@ -49,6 +52,10 @@ uint32_t ButtonRow::icon(const char *name) const {
   if (!*wanted) return 0;
   for (size_t i = 0; i < icon_count_; ++i)
     if (std::strcmp(icons_[i].name, wanted) == 0) return icons_[i].codepoint;
+#ifdef __EMSCRIPTEN__
+  for (const auto &named : tile_icon::NAMES)
+    if (std::strcmp(named.name, wanted) == 0) return named.codepoint;
+#endif
   return 0;
 }
 

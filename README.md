@@ -51,6 +51,9 @@ If the screen does not have an icon of that name, the button shows the icon from
 
 ## Good to know
 
+- In the Tessera app's page editor the buttons show only when the plugin was added from the Plugins page's community list.
+  Added with a link, the editor shows a placeholder; the screen itself is the same.
+- The page editor cannot draw custom icons: such a button shows its words there, and its icon on the screen.
 - An entity with more than four options shows the first four.
 - The tile needs a page of at least two columns, so it does not fit a 4.3-inch screen standing up with one column.
 - An option of 46 characters or more shows, but cannot be chosen from the screen.

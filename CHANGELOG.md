@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+- Ready for the page editor: Tessera can draw the buttons there once the plugin is in its community list. Nothing
+  changes on the screen.
+
 ## 0.1.5
 - Custom icons work with the name as Tessera's Icons page shows it: `microsoft xbox` as well as `microsoft-xbox`, with or
   without capitals. Build and install the screen to get this.

@@ -2,7 +2,7 @@
 # every name, label and hint below is a key into translations/<language>.json, part "app".
 # Every field is explained in docs/MANIFEST.md of MaxGramser/tessera-plugins.
 id: button_row
-version: 0.1.5
+version: 0.1.6
 # 0.31: tessera::wish on a tile and ui::takes_taps (0.26: options in a group, more than 12 of them).
 api: "0.31"
 icon: gesture-tap-button
