@@ -43,7 +43,8 @@ It fits anything with a few options: a heating mode, a scene, a fan speed, the s
 Tessera has no icon picker for plugins yet, so an icon outside the lists goes by its name:
 
 1. Add the icon under **Screen settings, Icons**. A screen with 4 MB of flash has no room for this.
-2. Type its name, such as `sofa-outline`, in **Custom icon (name)** of the button.
+2. Type its name as that page shows it, such as `microsoft xbox`, in **Custom icon (name)** of the button. With dashes
+   (`microsoft-xbox`) works too.
 3. Build and install the screen.
 
 If the screen does not have an icon of that name, the button shows the icon from the lists, or only its words.

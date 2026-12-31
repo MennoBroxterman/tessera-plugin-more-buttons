@@ -20,7 +20,7 @@
     "button_4": "Button 4",
     "icons_hint": "Choose from one list. With more than one chosen, the first one counts.",
     "icon_own": "Custom icon (name)",
-    "icon_own_hint": "Goes before the lists. The name of an icon on this screen, such as sofa-outline: add it first under Screen settings, Icons.",
+    "icon_own_hint": "Goes before the lists. The name of an icon on this screen, such as microsoft xbox: add it first under Screen settings, Icons, and build the screen.",
     "icon_none": "None",
     "icons_a": "Lighting, rooms, climate, weather",
     "icons_b": "Media and music, security, energy",

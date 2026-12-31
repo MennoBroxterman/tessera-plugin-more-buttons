@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+- Custom icons work with the name as Tessera's Icons page shows it: `microsoft xbox` as well as `microsoft-xbox`, with or
+  without capitals. Build and install the screen to get this.
+
 ## 0.1.4
 - A new name: Button row is now called 3 or 4 buttons tile. Tiles you already placed keep working.
 

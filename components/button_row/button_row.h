@@ -19,7 +19,8 @@ class ButtonRow : public Component, public tessera::Plugin {
     icons_ = icons;
     icon_count_ = count;
   }
-  // The codepoint of an icon this screen has, 0 for any other name. Takes "sofa" and "mdi:sofa".
+  // The codepoint of an icon this screen has, 0 for any other name. Takes "sofa-outline", "Sofa outline" and
+  // "mdi:sofa-outline".
   uint32_t icon(const char *name) const;
 
  protected:

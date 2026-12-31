@@ -24,16 +24,31 @@ void ButtonRow::setup() {
   add_tile("row", [this]() { return new RowTile(this); });
 }
 
+// Tessera's Icons page shows a name without its dashes ("microsoft xbox"), and a phone's keyboard starts with a capital,
+// so a name is compared by its words: any run of spaces, dashes and underscores is one dash, in any case.
 uint32_t ButtonRow::icon(const char *name) const {
   if (!name) return 0;
-  while (*name == ' ') ++name;
-  if (std::strncmp(name, "mdi:", 4) == 0) name += 4;
-  size_t length = std::strlen(name);
-  while (length > 0 && name[length - 1] == ' ') --length;
-  if (length == 0) return 0;
+  char plain[68];  // a text option is 64 characters at most
+  size_t length = 0;
+  bool dash = false;
+  for (; *name && length < sizeof(plain) - 2; ++name) {
+    char c = *name;
+    if (c == ' ' || c == '-' || c == '_') {
+      dash = length > 0;
+      continue;
+    }
+    if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
+    if (dash) plain[length++] = '-';
+    dash = false;
+    plain[length++] = c;
+  }
+  plain[length] = 0;
+  const char *wanted = plain;
+  if (std::strncmp(wanted, "mdi:", 4) == 0) wanted += 4;
+  if (*wanted == '-') ++wanted;  // "mdi: sofa"
+  if (!*wanted) return 0;
   for (size_t i = 0; i < icon_count_; ++i)
-    if (std::strlen(icons_[i].name) == length && std::strncmp(icons_[i].name, name, length) == 0)
-      return icons_[i].codepoint;
+    if (std::strcmp(icons_[i].name, wanted) == 0) return icons_[i].codepoint;
   return 0;
 }
 
