@@ -9,7 +9,7 @@
   },
   "app": {
     "name": "Knoppenrij",
-    "summary": "Kies met één tik een stand, scène of bron: 3 of 4 knoppen met iconen.",
+    "summary": "Kies met één tik een stand, scène of bron: 3 of 4 knoppen in een tegel.",
     "tile_name": "Knoppenrij",
     "tile_example": "Uit · Eco · Comfort · Boost",
     "show_labels": "Namen van de opties tonen",

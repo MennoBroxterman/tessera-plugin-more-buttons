@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.3
+- The description says that the buttons are in a tile. Nothing changes on the screen.
+
 ## 0.1.2
 - A shorter description. Nothing changes on the screen.
 
