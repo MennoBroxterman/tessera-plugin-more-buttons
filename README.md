@@ -1,4 +1,4 @@
-# 2, 3 or 4 buttons tiles
+# More buttons
 
 See every choice at a glance and switch with one tap. This plugin turns a Home Assistant dropdown (an `input_select` or
 `select`), or two to four entities of your choice, into a tile of buttons, each with its own icon, on your

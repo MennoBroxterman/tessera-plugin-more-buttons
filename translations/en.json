@@ -9,8 +9,8 @@
     "choose_entities": "Choose the entities"
   },
   "app": {
-    "name": "2, 3 or 4 buttons tiles",
-    "summary": "Pick a mode, scene or source with one tap: 2, 3 or 4 buttons tiles.",
+    "name": "More buttons",
+    "summary": "More buttons in one tile: pick a mode, scene or source with one tap.",
     "tile_name": "3 or 4 buttons tile",
     "tile_example": "Off · Eco · Comfort · Boost",
     "show_labels": "Show the option names",

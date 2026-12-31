@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2
+- The plugin is now called More buttons, with a description to match. Nothing changes on the screen.
+
 ## 0.2.1
 - The plugin is now called 2, 3 or 4 buttons tiles, with a description to match. Nothing changes on the screen.
 
