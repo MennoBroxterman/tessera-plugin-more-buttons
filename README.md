@@ -2,8 +2,7 @@
 
 See every choice at a glance and switch with one tap. Button row turns a Home Assistant dropdown (an `input_select` or
 `select`) into three or four buttons with icons on your
-[Tessera](https://github.com/MaxGramser/homeassistant_espscreen) screen, in the space of two ordinary buttons. On a 4-inch
-screen that is one full row.
+[Tessera](https://github.com/MaxGramser/homeassistant_espscreen) screen. On a 4-inch screen they fill one full row.
 
 ![Three button rows on a 4-inch screen, dark](images/dark.png)
 

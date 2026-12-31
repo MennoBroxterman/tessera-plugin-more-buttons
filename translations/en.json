@@ -9,7 +9,7 @@
   },
   "app": {
     "name": "Button row",
-    "summary": "Pick a mode, scene or source with one tap: 3 or 4 buttons with icons, in the space of two.",
+    "summary": "Pick a mode, scene or source with one tap: 3 or 4 buttons with icons.",
     "tile_name": "Button row",
     "tile_example": "Off · Eco · Comfort · Boost",
     "show_labels": "Show the option names",
