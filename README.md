@@ -1,6 +1,6 @@
-# Button row
+# 3 or 4 buttons tile
 
-See every choice at a glance and switch with one tap. Button row turns a Home Assistant dropdown (an `input_select` or
+See every choice at a glance and switch with one tap. This plugin turns a Home Assistant dropdown (an `input_select` or
 `select`) into a tile with three or four buttons, each with its own icon, on your
 [Tessera](https://github.com/MaxGramser/homeassistant_espscreen) screen. On a 4-inch screen the tile fills one full row.
 
@@ -24,7 +24,7 @@ It fits anything with a few options: a heating mode, a scene, a fan speed, the s
 
 1. In the Tessera app, open **Plugins**, choose **Add with a link** and paste the link of this repository. Add the
    plugin to your screen.
-2. In Layout, place the **Button row** tile from the plugin library. It takes two columns and one row.
+2. In Layout, place the **3 or 4 buttons tile** from the plugin library. It takes two columns and one row.
 3. In the inspector, choose your `input_select` or `select` as the tile's entity.
 4. Open **Button 1** to **Button 4** and choose an icon from one of the lists. The buttons are in the order of the
    entity's options.

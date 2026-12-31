@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.4
+- A new name: Button row is now called 3 or 4 buttons tile. Tiles you already placed keep working.
+
 ## 0.1.3
 - The description says that the buttons are in a tile. Nothing changes on the screen.
 

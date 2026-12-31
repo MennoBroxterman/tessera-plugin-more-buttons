@@ -8,9 +8,9 @@
     "no_options": "No options"
   },
   "app": {
-    "name": "Button row",
+    "name": "3 or 4 buttons tile",
     "summary": "Pick a mode, scene or source with one tap: 3 or 4 buttons in a tile.",
-    "tile_name": "Button row",
+    "tile_name": "3 or 4 buttons tile",
     "tile_example": "Off · Eco · Comfort · Boost",
     "show_labels": "Show the option names",
     "show_labels_hint": "Off: only the icons. A button without an icon keeps its name.",
