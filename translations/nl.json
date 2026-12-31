@@ -9,7 +9,7 @@
   },
   "app": {
     "name": "Knoppenrij",
-    "summary": "Drie of vier knoppen op een rij voor een input select, in de ruimte van twee.",
+    "summary": "Kies met één tik een stand, scène of bron: 3 of 4 knoppen met iconen, op de plek van twee.",
     "tile_name": "Knoppenrij",
     "tile_example": "Uit · Eco · Comfort · Boost",
     "show_labels": "Namen van de opties tonen",

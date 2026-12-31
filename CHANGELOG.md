@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.1
+- A clearer description on the Plugins page and in the README. Nothing changes on the screen.
+
 ## 0.1.0
 - First version: three or four buttons in a row for an `input_select` or `select`, in the room of two ordinary buttons,
   with an icon for each.
