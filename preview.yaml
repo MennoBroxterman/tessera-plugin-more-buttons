@@ -1,0 +1,27 @@
+# What tools/preview.py shows (docs/PREVIEW.md of MaxGramser/tessera-plugins).
+tiles:
+  - tile: row
+    name: Heating
+    entity: input_select.heating
+    options: { icon_1_d: power, icon_2_own: leaf, icon_3_a: sofa, icon_4_a: fire }
+  - tile: row
+    name: Living room
+    entity: select.living_room
+    options: { icon_1_b: television, icon_2_own: "mdi:music", icon_3_a: weather-night }
+  - tile: row
+    name: Icons alone
+    entity: input_select.heating
+    options: { show_labels: false, icon_1_d: power, icon_2_a: snowflake, icon_3_a: sofa, icon_4_a: fire }
+  # Without icons, and a name this screen does not have: the words stay.
+  - tile: row
+    name: Words
+    entity: select.living_room
+    options: { icon_1_own: no-such-icon }
+
+states:
+  input_select.heating:
+    state: Comfort
+    attributes: { friendly_name: Heating, options: ["Off", Eco, Comfort, Boost] }
+  select.living_room:
+    state: Film
+    attributes: { friendly_name: Living room, options: [Film, Music, Evening] }

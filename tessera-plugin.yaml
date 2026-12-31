@@ -1,0 +1,243 @@
+# The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
+# every name, label and hint below is a key into translations/<language>.json, part "app".
+# Every field is explained in docs/MANIFEST.md of MaxGramser/tessera-plugins.
+id: button_row
+version: 0.1.0
+# 0.31: tessera::wish on a tile and ui::takes_taps (0.26: options in a group, more than 12 of them).
+api: "0.31"
+icon: gesture-tap-button
+maintainer: MennoBroxterman
+license: MIT
+stage: beta
+topics: [home]
+requires:
+  esphome: 2026.6.2
+boards: any
+# The tile, and the names of the icons the screen has (about 370, and its own).
+flash_kb: 16
+
+tiles:
+  - id: row
+    name: tile_name
+    icon: gesture-tap-button
+    # The room of two ordinary buttons beside each other: the full width of a 4-inch screen.
+    sizes: { min: 2x1, max: 2x1 }
+    # Four keys, each a block with an icon and a label (about 280 bytes a key), and a note.
+    memory: 1400
+    domains: [input_select, select]
+    attributes: [options]
+    example: tile_example
+    preview: { title: "{name}", value: "{state}" }
+    options:
+      - { id: show_labels, kind: toggle, label: show_labels, hint: show_labels_hint, default: true }
+      # A choice holds 48 values and Tessera's picker has more icons, so they are four lists by subject, the same four
+      # for every button (written out at button 1). An icon the screen has besides them goes by its name.
+      - id: icon_1_a
+        kind: choice
+        group: button_1
+        label: icons_a
+        hint: icons_hint
+        default: none
+        choices: &icons_a
+          - { value: none, label: icon_none }
+          - { value: lightbulb, label: icon_lightbulb }
+          - { value: lightbulb-group, label: icon_lightbulb_group }
+          - { value: ceiling-light, label: icon_ceiling_light }
+          - { value: chandelier, label: icon_chandelier }
+          - { value: lamp, label: icon_lamp }
+          - { value: floor-lamp, label: icon_floor_lamp }
+          - { value: desk-lamp, label: icon_desk_lamp }
+          - { value: wall-sconce-flat, label: icon_wall_sconce_flat }
+          - { value: light-recessed, label: icon_light_recessed }
+          - { value: spotlight-beam, label: icon_spotlight_beam }
+          - { value: led-strip-variant, label: icon_led_strip_variant }
+          - { value: outdoor-lamp, label: icon_outdoor_lamp }
+          - { value: home, label: icon_home }
+          - { value: sofa, label: icon_sofa }
+          - { value: bed, label: icon_bed }
+          - { value: silverware-fork-knife, label: icon_silverware_fork_knife }
+          - { value: chef-hat, label: icon_chef_hat }
+          - { value: shower, label: icon_shower }
+          - { value: bathtub, label: icon_bathtub }
+          - { value: toilet, label: icon_toilet }
+          - { value: desk, label: icon_desk }
+          - { value: garage, label: icon_garage }
+          - { value: fireplace, label: icon_fireplace }
+          - { value: thermometer, label: icon_thermometer }
+          - { value: thermostat, label: icon_thermostat }
+          - { value: air-conditioner, label: icon_air_conditioner }
+          - { value: radiator, label: icon_radiator }
+          - { value: heat-pump, label: icon_heat_pump }
+          - { value: fire, label: icon_fire }
+          - { value: snowflake, label: icon_snowflake }
+          - { value: water-percent, label: icon_water_percent }
+          - { value: fan, label: icon_fan }
+          - { value: ceiling-fan, label: icon_ceiling_fan }
+          - { value: air-purifier, label: icon_air_purifier }
+          - { value: molecule-co2, label: icon_molecule_co2 }
+          - { value: weather-sunny, label: icon_weather_sunny }
+          - { value: weather-partly-cloudy, label: icon_weather_partly_cloudy }
+          - { value: weather-cloudy, label: icon_weather_cloudy }
+          - { value: weather-rainy, label: icon_weather_rainy }
+          - { value: weather-snowy, label: icon_weather_snowy }
+          - { value: weather-windy, label: icon_weather_windy }
+          - { value: weather-night, label: icon_weather_night }
+          - { value: weather-sunset-up, label: icon_weather_sunset_up }
+      - id: icon_1_b
+        kind: choice
+        group: button_1
+        label: icons_b
+        hint: icons_hint
+        default: none
+        choices: &icons_b
+          - { value: none, label: icon_none }
+          - { value: music-note, label: icon_music_note }
+          - { value: music, label: icon_music }
+          - { value: playlist-music, label: icon_playlist_music }
+          - { value: album, label: icon_album }
+          - { value: record-player, label: icon_record_player }
+          - { value: spotify, label: icon_spotify }
+          - { value: radio, label: icon_radio }
+          - { value: podcast, label: icon_podcast }
+          - { value: speaker, label: icon_speaker }
+          - { value: speaker-multiple, label: icon_speaker_multiple }
+          - { value: soundbar, label: icon_soundbar }
+          - { value: headphones, label: icon_headphones }
+          - { value: microphone, label: icon_microphone }
+          - { value: phone, label: icon_phone }
+          - { value: piano, label: icon_piano }
+          - { value: guitar-acoustic, label: icon_guitar_acoustic }
+          - { value: television, label: icon_television }
+          - { value: projector, label: icon_projector }
+          - { value: movie-open, label: icon_movie_open }
+          - { value: cast, label: icon_cast }
+          - { value: gamepad-variant, label: icon_gamepad_variant }
+          - { value: remote-tv, label: icon_remote_tv }
+          - { value: lock, label: icon_lock }
+          - { value: lock-open-variant, label: icon_lock_open_variant }
+          - { value: shield-home, label: icon_shield_home }
+          - { value: alarm-light, label: icon_alarm_light }
+          - { value: bell, label: icon_bell }
+          - { value: doorbell, label: icon_doorbell }
+          - { value: cctv, label: icon_cctv }
+          - { value: motion-sensor, label: icon_motion_sensor }
+          - { value: door-closed, label: icon_door_closed }
+          - { value: door-open, label: icon_door_open }
+          - { value: window-closed-variant, label: icon_window_closed_variant }
+          - { value: smoke-detector, label: icon_smoke_detector }
+          - { value: water-alert, label: icon_water_alert }
+          - { value: flash, label: icon_flash }
+          - { value: solar-power, label: icon_solar_power }
+          - { value: solar-panel, label: icon_solar_panel }
+          - { value: home-battery, label: icon_home_battery }
+          - { value: battery-high, label: icon_battery_high }
+          - { value: ev-station, label: icon_ev_station }
+          - { value: car-electric, label: icon_car_electric }
+          - { value: meter-electric, label: icon_meter_electric }
+          - { value: meter-gas, label: icon_meter_gas }
+          - { value: water, label: icon_water }
+          - { value: water-boiler, label: icon_water_boiler }
+          - { value: gauge, label: icon_gauge }
+      - id: icon_1_c
+        kind: choice
+        group: button_1
+        label: icons_c
+        hint: icons_hint
+        default: none
+        choices: &icons_c
+          - { value: none, label: icon_none }
+          - { value: washing-machine, label: icon_washing_machine }
+          - { value: tumble-dryer, label: icon_tumble_dryer }
+          - { value: dishwasher, label: icon_dishwasher }
+          - { value: fridge, label: icon_fridge }
+          - { value: stove, label: icon_stove }
+          - { value: microwave, label: icon_microwave }
+          - { value: toaster-oven, label: icon_toaster_oven }
+          - { value: coffee-maker, label: icon_coffee_maker }
+          - { value: kettle, label: icon_kettle }
+          - { value: robot-vacuum, label: icon_robot_vacuum }
+          - { value: robot-mower, label: icon_robot_mower }
+          - { value: printer-3d, label: icon_printer_3d }
+          - { value: power-plug, label: icon_power_plug }
+          - { value: power-socket-eu, label: icon_power_socket_eu }
+          - { value: laptop, label: icon_laptop }
+          - { value: router-wireless, label: icon_router_wireless }
+          - { value: window-shutter, label: icon_window_shutter }
+          - { value: window-shutter-open, label: icon_window_shutter_open }
+          - { value: blinds, label: icon_blinds }
+          - { value: blinds-open, label: icon_blinds_open }
+          - { value: roller-shade-closed, label: icon_roller_shade_closed }
+          - { value: curtains, label: icon_curtains }
+          - { value: curtains-closed, label: icon_curtains_closed }
+          - { value: awning-outline, label: icon_awning_outline }
+          - { value: flower, label: icon_flower }
+          - { value: tree, label: icon_tree }
+          - { value: sprout, label: icon_sprout }
+          - { value: grass, label: icon_grass }
+          - { value: sprinkler, label: icon_sprinkler }
+          - { value: pool, label: icon_pool }
+          - { value: grill, label: icon_grill }
+          - { value: mailbox, label: icon_mailbox }
+          - { value: trash-can, label: icon_trash_can }
+          - { value: recycle, label: icon_recycle }
+          - { value: dog, label: icon_dog }
+          - { value: cat, label: icon_cat }
+      - id: icon_1_d
+        kind: choice
+        group: button_1
+        label: icons_d
+        hint: icons_hint
+        default: none
+        choices: &icons_d
+          - { value: none, label: icon_none }
+          - { value: account, label: icon_account }
+          - { value: account-group, label: icon_account_group }
+          - { value: account-child, label: icon_account_child }
+          - { value: home-account, label: icon_home_account }
+          - { value: sleep, label: icon_sleep }
+          - { value: run, label: icon_run }
+          - { value: briefcase, label: icon_briefcase }
+          - { value: car, label: icon_car }
+          - { value: bike, label: icon_bike }
+          - { value: bus, label: icon_bus }
+          - { value: train, label: icon_train }
+          - { value: airplane, label: icon_airplane }
+          - { value: map-marker, label: icon_map_marker }
+          - { value: power, label: icon_power }
+          - { value: toggle-switch, label: icon_toggle_switch }
+          - { value: gesture-tap-button, label: icon_gesture_tap_button }
+          - { value: play, label: icon_play }
+          - { value: script-text, label: icon_script_text }
+          - { value: palette, label: icon_palette }
+          - { value: alarm, label: icon_alarm }
+          - { value: clock-outline, label: icon_clock_outline }
+          - { value: timer-outline, label: icon_timer_outline }
+          - { value: calendar, label: icon_calendar }
+          - { value: bell-ring, label: icon_bell_ring }
+          - { value: heart, label: icon_heart }
+          - { value: alert-outline, label: icon_alert_outline }
+          - { value: cog, label: icon_cog }
+          - { value: broom, label: icon_broom }
+          - { value: diabetes, label: icon_diabetes }
+      - { id: icon_1_own, kind: text, group: button_1, label: icon_own, hint: icon_own_hint, default: "" }
+      - { id: icon_2_a, kind: choice, group: button_2, label: icons_a, hint: icons_hint, default: none, choices: *icons_a }
+      - { id: icon_2_b, kind: choice, group: button_2, label: icons_b, hint: icons_hint, default: none, choices: *icons_b }
+      - { id: icon_2_c, kind: choice, group: button_2, label: icons_c, hint: icons_hint, default: none, choices: *icons_c }
+      - { id: icon_2_d, kind: choice, group: button_2, label: icons_d, hint: icons_hint, default: none, choices: *icons_d }
+      - { id: icon_2_own, kind: text, group: button_2, label: icon_own, hint: icon_own_hint, default: "" }
+      - { id: icon_3_a, kind: choice, group: button_3, label: icons_a, hint: icons_hint, default: none, choices: *icons_a }
+      - { id: icon_3_b, kind: choice, group: button_3, label: icons_b, hint: icons_hint, default: none, choices: *icons_b }
+      - { id: icon_3_c, kind: choice, group: button_3, label: icons_c, hint: icons_hint, default: none, choices: *icons_c }
+      - { id: icon_3_d, kind: choice, group: button_3, label: icons_d, hint: icons_hint, default: none, choices: *icons_d }
+      - { id: icon_3_own, kind: text, group: button_3, label: icon_own, hint: icon_own_hint, default: "" }
+      - { id: icon_4_a, kind: choice, group: button_4, label: icons_a, hint: icons_hint, default: none, choices: *icons_a }
+      - { id: icon_4_b, kind: choice, group: button_4, label: icons_b, hint: icons_hint, default: none, choices: *icons_b }
+      - { id: icon_4_c, kind: choice, group: button_4, label: icons_c, hint: icons_hint, default: none, choices: *icons_c }
+      - { id: icon_4_d, kind: choice, group: button_4, label: icons_d, hint: icons_hint, default: none, choices: *icons_d }
+      - { id: icon_4_own, kind: text, group: button_4, label: icon_own, hint: icon_own_hint, default: "" }
+
+permissions:
+  read_entities: [input_select, select]
+  home_assistant_actions:
+    - input_select.select_option
+    - select.select_option
