@@ -9,8 +9,8 @@
     "choose_entities": "Kies de entiteiten"
   },
   "app": {
-    "name": "Tegel met 3 of 4 knoppen",
-    "summary": "Kies met één tik een stand, scène of bron: 2, 3 of 4 knoppen in een tegel.",
+    "name": "Tegels met 2, 3 of 4 knoppen",
+    "summary": "Kies met één tik een stand, scène of bron: tegels met 2, 3 of 4 knoppen.",
     "tile_name": "Tegel met 3 of 4 knoppen",
     "tile_example": "Uit · Eco · Comfort · Boost",
     "show_labels": "Namen van de opties tonen",

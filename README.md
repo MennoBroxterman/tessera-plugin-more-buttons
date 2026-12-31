@@ -1,8 +1,8 @@
-# 3 or 4 buttons tile
+# 2, 3 or 4 buttons tiles
 
 See every choice at a glance and switch with one tap. This plugin turns a Home Assistant dropdown (an `input_select` or
-`select`) into a tile with three or four buttons, each with its own icon, on your
-[Tessera](https://github.com/MaxGramser/homeassistant_espscreen) screen. On a 4-inch screen the tile fills one full row.
+`select`), or two to four entities of your choice, into a tile of buttons, each with its own icon, on your
+[Tessera](https://github.com/MaxGramser/homeassistant_espscreen) screen.
 
 ![Three button rows on a 4-inch screen, dark](images/dark.png)
 
